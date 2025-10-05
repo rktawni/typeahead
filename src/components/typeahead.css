@@ -1,0 +1,13 @@
+.input-box {
+  min-width: 150px;
+}
+.suggestionListItem {
+    cursor: pointer;
+    color: red;
+}
+.fixedPositionContainer {
+    position: absolute;
+}
+.typeahead-container {
+    position: relative;
+}
