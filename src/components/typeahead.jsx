@@ -1,19 +1,19 @@
 import './typeahead.css';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { debounce } from '../utils/util';
 import FRUIT_LSIT from '../data/data';
 
 export function TypeAhead() {
     const [suggestionList, setSuggestionList] = useState([]);
     const [searchText, setSearchText] = useState('');
+    const debouncedFilterList = useRef(debounce(filterList, 1000)).current;
     const handleInputChange = (evt) => {
         setSearchText(evt.target.value)
         const inputValue = evt.target.value;
+        debouncedFilterList(inputValue);
 
-        //write a method which will accept the input text and fetch the suggested items.
-        debounce(() => { filterList(inputValue) }, 1000);
     }
-    const filterList = (val) => {
+    function filterList(val) {
         if (!val.length) {
             setSuggestionList([])
             return;
